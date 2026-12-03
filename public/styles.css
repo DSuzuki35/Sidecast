@@ -347,3 +347,5 @@ input:not([type=checkbox],[type=range],[type=color]), select { border-radius: 9p
 .overlay-content[data-theme=frontier] .centered-alert-slot .alert-label::before{content:'';position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--accent) 80%,#3b110b);clip-path:polygon(2% 5%,96% 0,100% 13%,98% 38%,100% 92%,57% 96%,3% 100%,0 79%,2% 48%,0 16%)}
 .overlay-content[data-theme=frontier] .centered-alert-slot .alert-name{text-shadow:2px 3px #160d09,0 5px 22px #0008}
 .overlay-content[data-theme=frontier] .centered-alert-slot .alert-detail{font-family:var(--frontier-type);letter-spacing:1px}
+
+.chat-title-setting{display:grid;gap:8px;margin-bottom:20px;font-size:12px}.chat-title-setting small{color:var(--muted);font-size:11px;font-weight:400}.chat-heading>span:first-child{min-width:0;max-width:100%}.chat-heading>span:first-child i{flex-shrink:0}.chat-title-text{min-width:0;overflow-wrap:anywhere}

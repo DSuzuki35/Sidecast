@@ -4,6 +4,8 @@
 
 Dieses Repository enthält Quellcode und App-Grafiken. Persönliche Stimmaufnahmen, generierte Sprachclips, Voice-Modelle, Zugangsdaten und Nutzerprofile sind nicht enthalten. Für „My voice“ wählst du deine eigene Aufnahme lokal in der App aus. Die `.gitignore` schließt diese privaten Daten und Testausgaben vom normalen Git-Upload aus.
 
+Unter **Studio → Fine-tune → Chat title** lässt sich der Chat-Titel frei einstellen. Leer übernimmt den Theme-Titel (z. B. **SALOON CHAT**). Bei getrennter Darstellung sind unterschiedliche Titel für Desktop-Overlay und Browserquelle möglich.
+
 ## Starten
 
 **[Sidecast 0.3.1 für Windows herunterladen](https://github.com/DSuzuki35/Sidecast/releases/download/v0.3.1/Sidecast-0.3.1-Setup.exe)** — signierter Windows-x64-Installer mit automatischen Updates. Eine ältere laufende Version vorher über das Tray beenden; deine lokalen Einstellungen und deine Stimme bleiben auf deinem PC. Updates werden beim Start und alle sechs Stunden geprüft, im Hintergrund geladen und erst beim Beenden über **Quit** installiert. Kein automatischer Neustart im Stream. Status und manuelle Suche: **Connection → App updates**.
@@ -45,7 +47,7 @@ Akzentfarbe, Schriftgröße, Hintergrunddeckkraft, Abstände, Rundungen, Nachric
 
 Unicode-Emojis unterstützen auch Hauttöne, Flaggen und zusammengesetzte Familien-Emojis. Reine Emoji-Nachrichten werden größer dargestellt. **Message highlights** hebt konfigurierte @Erwähnungen, ausgewählte Namen und Moderatoren hervor. Namen werden ohne Groß-/Kleinschreibung anhand des Anzeigenamens erkannt, plattformübergreifend; das ist keine Identitätsprüfung.
 
-Die fünf Themes besitzen eigene Chat-/Alert-Details: Grid mit Timing-Look und Zielflagge, Endurance mit gelbem Pitwall-Design, Vice mit Pink/Cyan und Sonnenuntergang-Linien, Frontier mit rotem Western-Banner, warmer Schrift und „CAMP RADIO“, Minimal monochrom. Kontinuierliche Superellipse-Ecken werden verwendet, wenn der Browser `corner-shape` unterstützt; ältere OBS-Versionen erhalten normale Rundungen. Radius 0 bleibt eckig.
+Die fünf Themes besitzen eigene Chat-/Alert-Details: Grid mit Timing-Look und Zielflagge, Endurance mit gelbem Pitwall-Design, Vice mit Pink/Cyan und Sonnenuntergang-Linien, Frontier mit rotem Western-Banner, warmer Schrift und „SALOON CHAT“, Minimal monochrom. Kontinuierliche Superellipse-Ecken werden verwendet, wenn der Browser `corner-shape` unterstützt; ältere OBS-Versionen erhalten normale Rundungen. Radius 0 bleibt eckig.
 
 Unter **Studio → Viewer counts** die Zuschaueranzeige aktivieren und **Twitch** / **YouTube** separat wählen. Die Auswahl ist unabhängig von Chat-Plattformfiltern und wird pro Profil gespeichert. Die Titelzeile bleibt mit aktiven Zählern auch ohne Chatnachrichten sichtbar. `—` bedeutet noch keine Daten bzw. Verbindung unterbrochen; eine gemeldete 0 bleibt 0. Zahlen sind der zuletzt von Streamer.bot gemeldete Stand, keine Chatteilnehmerzahl. Mehrere von Streamer.bot überwachte YouTube-Broadcasts werden addiert; beendete Broadcasts werden entfernt. Kein Polling oder Zusatz-Plugin nötig; nach dem Verbinden auf das erste Statistik-Event warten. Quellen: [Twitch ViewerCountUpdate](https://docs.streamer.bot/api/websocket/events/twitch/viewer-count-update), [YouTube StatisticsUpdated](https://docs.streamer.bot/api/websocket/events/youtube/statistics-updated).
 

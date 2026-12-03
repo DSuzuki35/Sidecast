@@ -6,6 +6,8 @@ A local Windows overlay for Streamer.bot, with themed alerts, transparent OBS br
 
 [User guide](docs/user-guide.md) · [Privacy](docs/privacy.md) · [Development](docs/development.md) · [Deutsch](README.de.md)
 
+Set a custom **Chat title** in **Studio → Fine-tune**. Leave it blank for the theme default (for example **SALOON CHAT**). The title follows your Desktop overlay / Browser source appearance selection.
+
 ## Windows download
 
 **[Download Sidecast 0.3.1 for Windows](https://github.com/DSuzuki35/Sidecast/releases/download/v0.3.1/Sidecast-0.3.1-Setup.exe)** — signed Windows x64 installer with automatic updates.

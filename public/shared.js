@@ -71,8 +71,9 @@ export function createOverlay(container,{mode='combined',target='desktop'}={}) {
   chat.hidden=currentMode==='alerts'||(!messages.length&&!selected.length&&!p.topAligned);stack.hidden=!messages.length;mark.hidden=selected.length>0;counts.hidden=!selected.length;
   const viewerKey=JSON.stringify(selected.map(k=>[k,latest.viewers?.[k]??null]));
   if(viewerKey!==lastViewers){lastViewers=viewerKey;counts.replaceChildren(...selected.map(platform=>{const value=latest.viewers?.[platform],known=Number.isSafeInteger(value)&&value>=0;const chip=el('span','viewer-count');chip.dataset.viewerPlatform=platform;chip.append(platformIcon(platform),el('strong','viewer-value',known?new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(value):'—'));chip.title=`${platform==='twitch'?'Twitch':'YouTube'} viewers: ${known?value.toLocaleString('en'):'waiting for Streamer.bot'}`;chip.setAttribute('aria-label',chip.title);return chip;}));}
-  const headings={grid:['RACE CONTROL','GRID / COMMS'],endurance:['PIT WALL','ENDURANCE / RADIO'],vice:['VICE FEED','AFTER HOURS'],frontier:['CAMP RADIO','THE FRONTIER'],minimal:['LIVE CHAT','SIDECAST / LIVE']};const heading=headings[p.theme]||headings.grid;
-  if(head.dataset.theme!==p.theme){head.dataset.theme=p.theme;head.firstElementChild.replaceChildren(el('i'),document.createTextNode(heading[0]));mark.textContent=heading[1];}
+  const headings={grid:['RACE CONTROL','GRID / COMMS'],endurance:['PIT WALL','ENDURANCE / RADIO'],vice:['VICE FEED','AFTER HOURS'],frontier:['SALOON CHAT','THE FRONTIER'],minimal:['LIVE CHAT','SIDECAST / LIVE']};const heading=headings[p.theme]||headings.grid;
+  const title=p.chatTitle?.trim()||heading[0];
+  if(head.dataset.theme!==p.theme||head.dataset.title!==title){head.dataset.theme=p.theme;head.dataset.title=title;head.firstElementChild.replaceChildren(el('i'),el('span','chat-title-text',title));mark.textContent=heading[1];}
   const styleKey=JSON.stringify([p.badges,p.timestamps,p.platformIcons,p.highlights]);
   const messageKey=JSON.stringify([messages.map(m=>[m.id,m.emoteRevision||0]),styleKey]);
   if(messageKey!==lastMessages){

@@ -33,6 +33,7 @@
     </section>
     <section class="panel settings-panel"><div class="panel-heading"><h2>Fine-tune</h2><span data-icon="sliders"></span></div>
      <div class="settings-content">
+      <label class="chat-title-setting" for="chatTitle">Chat title<input id="chatTitle" type="text" data-profile="chatTitle" maxlength="60" placeholder="Automatic (theme default)"><small>Leave blank to use the theme title.</small></label>
       <div class="control-label"><label for="accent">Accent color</label><span id="accent-value"></span></div><div class="color-options"><button data-color="#ff6548" style="--swatch:#ff6548" aria-label="Orange"></button><button data-color="#e2ed64" style="--swatch:#e2ed64" aria-label="Yellow"></button><button data-color="#b8f28b" style="--swatch:#b8f28b" aria-label="Green"></button><button data-color="#82caff" style="--swatch:#82caff" aria-label="Blue"></button><button data-color="#d48bff" style="--swatch:#d48bff" aria-label="Purple"></button><input id="accent" type="color" aria-label="Custom accent color"></div>
       <div class="range-control"><div class="control-label"><label for="fontSize">Font size</label><output for="fontSize"></output></div><input id="fontSize" type="range" min="11" max="32" data-profile="fontSize" data-unit="px"></div>
       <div class="range-control"><div class="control-label"><label for="opacity">Background</label><output for="opacity"></output></div><input id="opacity" type="range" min="0" max="100" data-profile="opacity" data-unit="%"></div>

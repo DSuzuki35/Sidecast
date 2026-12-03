@@ -1,4 +1,4 @@
-export const APPEARANCE_KEYS=['theme','accent','fontSize','opacity','spacing','radius','topAligned','timestamps','badges','platformIcons','highlights','viewerCounts','alertPlacement'];
+export const APPEARANCE_KEYS=['theme','chatTitle','accent','fontSize','opacity','spacing','radius','topAligned','timestamps','badges','platformIcons','highlights','viewerCounts','alertPlacement'];
 export function alertPresentation(placement,target,mode){
  if(target==='desktop')return 'inline';
  const route=['inline','center','both'].includes(placement)?placement:'inline';

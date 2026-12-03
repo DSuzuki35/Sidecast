@@ -7,7 +7,7 @@ const port = (v, fallback) => Number.isInteger(Number(v)) && Number(v) > 0 && Nu
 const names = value => [...new Set((Array.isArray(value)?value:[]).filter(v=>typeof v==='string').map(v=>v.trim().replace(/^@/,'').slice(0,64)).filter(Boolean))].slice(0,20);
 function normalizeAppearance(p={}) {
   const theme=Object.hasOwn(THEMES,p.theme)?p.theme:'grid';
-  return {theme,accent:/^#[0-9a-f]{6}$/i.test(p.accent)?p.accent:THEMES[theme],
+  return {theme,chatTitle:typeof p.chatTitle==='string'?Array.from(p.chatTitle.replace(/[\s\u0000-\u001f\u007f]+/g,' ').trim()).slice(0,60).join(''):'',accent:/^#[0-9a-f]{6}$/i.test(p.accent)?p.accent:THEMES[theme],
     fontSize:number(p.fontSize,16,11,32),opacity:number(p.opacity,85,0,100),spacing:number(p.spacing,10,0,28),radius:number(p.radius,14,0,28),
     topAligned:bool(p.topAligned,false),timestamps:bool(p.timestamps,false),badges:bool(p.badges,true),platformIcons:bool(p.platformIcons,true),
     highlights:{enabled:bool(p.highlights?.enabled,true),moderators:bool(p.highlights?.moderators,true),mentions:names(p.highlights?.mentions),users:names(p.highlights?.users)},

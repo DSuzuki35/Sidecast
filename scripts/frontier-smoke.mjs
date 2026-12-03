@@ -21,7 +21,7 @@ try{
   assert.equal(await page.locator('#live-content').getAttribute('data-theme'),'frontier');
   assert.equal(await page.locator('.alert-name').innerText(),'balkn');
  }
- assert.match(await chat.locator('.chat-heading').innerText(),/CAMP RADIO/);
+ assert.match(await chat.locator('.chat-heading').innerText(),/SALOON CHAT/);
  assert.equal(await chat.locator('.centered-alert-slot').isVisible(),false);
  assert.equal(await alerts.locator('.chat-box').isVisible(),false);
  assert.equal(await alerts.locator('.alert-card').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
@@ -33,10 +33,21 @@ try{
  await alerts.screenshot({path:'test-results/frontier-alert-preview.png',animations:'disabled'});
  await tablet.screenshot({path:'test-results/frontier-tablet.png',animations:'disabled'});
  await control.locator('.theme-grid').screenshot({path:'test-results/frontier-picker.png',animations:'disabled'});
+ // Editing the title updates the same theme immediately, renders literal text and persists.
+ await control.locator('#chatTitle').fill('<b>balkn 🎮</b>');await control.locator('#chatTitle').blur();
+ await chat.waitForFunction(()=>document.querySelector('.chat-title-text')?.textContent==='<b>balkn 🎮</b>');
+ assert.equal(await chat.locator('.chat-heading b').count(),0);
+ await control.reload();assert.equal(await control.locator('#chatTitle').inputValue(),'<b>balkn 🎮</b>');
+ await control.locator('#chatTitle').fill('');await control.locator('#chatTitle').blur();
+ await chat.waitForFunction(()=>document.querySelector('.chat-title-text')?.textContent==='SALOON CHAT');
  // Independent looks must survive a save/reload; header size follows font size.
  await control.locator('#appearance-linked').uncheck();await control.locator('#save-status').filter({hasText:'Saved'}).waitFor();
  await control.getByRole('button',{name:'Select Vice',exact:true}).click();await control.locator('#save-status').filter({hasText:'Saved'}).waitFor();
  const saved=await control.evaluate(()=>window.sidecast.getState());assert.equal(saved.settings.profiles[0].appearance.desktop.theme,'vice');assert.equal(saved.settings.profiles[0].appearance.browser.theme,'frontier');
+ await control.locator('#chatTitle').fill('Desktop chat');await control.locator('#chatTitle').blur();
+ await control.locator('#save-status').filter({hasText:'Saved'}).waitFor();
+ assert.equal(await chat.locator('.chat-title-text').textContent(),'SALOON CHAT');
+ const titles=await control.evaluate(()=>window.sidecast.getState());assert.equal(titles.settings.profiles[0].appearance.desktop.chatTitle,'Desktop chat');assert.equal(titles.settings.profiles[0].appearance.browser.chatTitle,'');
  const before=await chat.locator('.chat-heading').evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
  await control.evaluate(async()=>{const s=await window.sidecast.getState();Object.assign(s.settings.profiles[0].appearance.browser,{fontSize:32,accent:'#e4ae67',viewerCounts:{enabled:true,platforms:{twitch:true,youtube:true}}});await window.sidecast.saveSettings(s.settings);});
  await chat.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('.chat-heading')).fontSize)>20);

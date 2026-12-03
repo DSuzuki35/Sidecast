@@ -3,6 +3,17 @@ import assert from 'node:assert/strict';
 import {normalizeSettings} from '../src/core/settings.js';
 import {appearanceFor} from '../public/appearance.js';
 
+test('custom chat titles normalize, survive persistence and remain independent per output',()=>{
+ const p=normalizeSettings({profiles:[{chatTitle:'  Saloon\nChat  ',appearance:{linked:false,desktop:{chatTitle:'balkn 🎮'},browser:{chatTitle:'<b>Stream</b>'}}}]}).profiles[0];
+ assert.equal(p.chatTitle,'Saloon Chat');
+ assert.equal(appearanceFor(p,'desktop').chatTitle,'balkn 🎮');
+ assert.equal(appearanceFor(p,'browser').chatTitle,'<b>Stream</b>');
+ assert.deepEqual(normalizeSettings(JSON.parse(JSON.stringify({profiles:[p]}))).profiles[0],p);
+ assert.equal(normalizeSettings().profiles[0].chatTitle,'');
+ assert.equal(normalizeSettings({profiles:[{chatTitle:42}]}).profiles[0].chatTitle,'');
+ assert.equal(normalizeSettings({profiles:[{chatTitle:'x'.repeat(100)}]}).profiles[0].chatTitle.length,60);
+});
+
 test('both alert placement survives normalization independently for each output',()=>{
  const p=normalizeSettings({profiles:[{alertPlacement:'both',appearance:{linked:false,desktop:{alertPlacement:'both'},browser:{alertPlacement:'center'}}}]}).profiles[0];
  assert.equal(p.alertPlacement,'both');assert.equal(appearanceFor(p,'desktop').alertPlacement,'both');assert.equal(appearanceFor(p,'browser').alertPlacement,'center');
