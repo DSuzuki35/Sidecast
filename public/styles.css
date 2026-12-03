@@ -317,3 +317,33 @@ input:not([type=checkbox],[type=range],[type=color]), select { border-radius: 9p
 #tablet-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-shrink:0;padding:10px 4px;color:#e9edf2}#tablet-bar strong{font-size:22px;letter-spacing:-1px}#tablet-status{font-size:12px;color:#a9b7c4;text-align:right}
 .tablet-page>.overlay-content{flex:1;min-height:0;height:auto;justify-content:flex-start}.tablet-page .chat-box{width:100%}.tablet-page #tablet-empty{position:absolute;top:45%;left:16px;right:16px;text-align:center;color:#a9b7c4;pointer-events:none;font-size:18px}
 @media(max-width:600px){.tablet-link{flex-direction:column;align-items:stretch}.tablet-link img{align-self:center}#tablet-status{max-width:65%}}
+/* Frontier — Western title cards, camp notices and red ink. Static CSS only. */
+.art-frontier{background:linear-gradient(135deg,#553025,#231d18);color:#eadbc2}
+.art-frontier .art-caption{color:#f2dfbf;letter-spacing:1.5px}
+.preview-stage[data-theme=frontier]{background:radial-gradient(ellipse at 85% 15%,#b039292e,transparent 58%),linear-gradient(165deg,#32251d,#151411)}
+.preview-stage[data-theme=frontier] .stage-orbit{display:none}
+.overlay-content[data-theme=frontier]{--base-rgb:25,22,19;--heading-ratio:.8125;--frontier-paper:#f0e5d1;--frontier-type:Rockwell,Georgia,'Times New Roman',serif}
+.overlay-content[data-theme=frontier] .chat-box{border-color:#cfb58b40;box-shadow:0 6px 18px #0003}
+.overlay-content[data-theme=frontier] .chat-heading{position:relative;flex-wrap:wrap;row-gap:7px;padding:13px 15px 15px;background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 72%,#240f0c),color-mix(in srgb,var(--accent) 38%,#240f0c));border-bottom:3px double #ddbd8638;color:var(--frontier-paper);font-family:var(--frontier-type);font-weight:900;letter-spacing:1.2px;text-shadow:0 1px 1px #0006}
+.overlay-content[data-theme=frontier] .chat-heading i{width:7px;height:7px;border-radius:0;transform:rotate(45deg);background:var(--frontier-paper)}
+.overlay-content[data-theme=frontier] .chat-heading-mark{color:#e4c6a3;font-family:'Segoe UI',sans-serif;letter-spacing:1.4px}
+.overlay-content[data-theme=frontier] .viewer-counts{margin-left:auto;font-family:'Segoe UI',sans-serif}
+.overlay-content[data-theme=frontier] .chat-stack{padding:7px 15px 14px}
+.overlay-content[data-theme=frontier] .chat-message{padding:10px 0 0;border-top:1px solid #d6bb8a22}
+.overlay-content[data-theme=frontier] .chat-message:first-child{border-top:0}
+.overlay-content[data-theme=frontier] .message-body{color:#eee4d6}
+.overlay-content[data-theme=frontier] .message-time{color:#b4a58c;font-family:Georgia,serif}
+.overlay-content[data-theme=frontier] .chat-message[data-highlight]{border-top-color:#d6bb8a22;padding:10px 9px;border-radius:3px}
+.overlay-content[data-theme=frontier] .chat-alert-message{background:#d6bb8a08;border-color:#d6bb8a33}
+.overlay-content[data-theme=frontier] .compact-alert-slot .alert-card{background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 13%,transparent),transparent 72%),rgba(var(--base-rgb),.97);border:1px solid #cfb58b50;border-top:3px solid var(--accent);box-shadow:0 6px 18px #0003}
+.overlay-content[data-theme=frontier] .compact-alert-slot .alert-stamp{background:color-mix(in srgb,var(--accent) 22%,#251b16);color:var(--frontier-paper);border:1px solid #d7b78a60;outline:1px solid #d7b78a28;outline-offset:-5px;border-radius:50%}
+.overlay-content[data-theme=frontier] .alert-label{color:var(--frontier-paper);font-family:var(--frontier-type);font-weight:800;letter-spacing:1.5px}
+.overlay-content[data-theme=frontier] .alert-name{color:#fff3dd;font-family:var(--frontier-type);font-weight:900;letter-spacing:.3px;text-shadow:1px 2px #0008}
+.overlay-content[data-theme=frontier] .alert-detail{color:#d2bea0}
+.overlay-content[data-theme=frontier] .alert-message{color:#eee4d6}
+.overlay-content[data-theme=frontier] .alert-meter{background:var(--accent);height:3px}
+.overlay-content[data-theme=frontier] .centered-alert-slot{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%)}
+.overlay-content[data-theme=frontier] .centered-alert-slot .alert-label{position:relative;isolation:isolate;width:fit-content;max-width:100%;margin-inline:auto;padding:12px 30px;color:#fff3dd}
+.overlay-content[data-theme=frontier] .centered-alert-slot .alert-label::before{content:'';position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--accent) 80%,#3b110b);clip-path:polygon(2% 5%,96% 0,100% 13%,98% 38%,100% 92%,57% 96%,3% 100%,0 79%,2% 48%,0 16%)}
+.overlay-content[data-theme=frontier] .centered-alert-slot .alert-name{text-shadow:2px 3px #160d09,0 5px 22px #0008}
+.overlay-content[data-theme=frontier] .centered-alert-slot .alert-detail{font-family:var(--frontier-type);letter-spacing:1px}

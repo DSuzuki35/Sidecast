@@ -17,3 +17,15 @@ test('normalization does not preserve secrets or arbitrary keys in public settin
   const s=normalizeSettings({password:'secret',connection:{password:'secret'},profiles:[]});
   assert.ok(s.profiles.length); assert.ok(!JSON.stringify(s).includes('secret')); assert.equal(s.sourcePort,3131);
 });
+
+test('Frontier and its custom colors survive independent output profiles and persistence normalization',()=>{
+ const input={profiles:[{theme:'frontier',appearance:{linked:false,desktop:{theme:'vice'},browser:{theme:'frontier',accent:'#e4ae67',fontSize:24}}}]};
+ const saved=normalizeSettings(input),restored=normalizeSettings(JSON.parse(JSON.stringify(saved)));
+ assert.deepEqual(restored,saved);
+ assert.equal(restored.profiles[0].theme,'frontier');
+ assert.equal(restored.profiles[0].accent,'#d6493e');
+ assert.equal(restored.profiles[0].appearance.desktop.theme,'vice');
+ assert.equal(restored.profiles[0].appearance.browser.theme,'frontier');
+ assert.equal(restored.profiles[0].appearance.browser.accent,'#e4ae67');
+ assert.equal(restored.profiles[0].appearance.browser.fontSize,24);
+});

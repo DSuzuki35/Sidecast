@@ -1,14 +1,14 @@
 # Sidecast
 
-**Your chat. In the game.** Ein lokales Windows-Overlay für Streamer.bot mit vier Themes, animierten Alerts und transparenten OBS-Browserquellen. Die gesamte App ist auf Englisch; Test-Alerts verwenden **balkn**.
+**Your chat. In the game.** Ein lokales Windows-Overlay für Streamer.bot mit fünf Themes, animierten Alerts und transparenten OBS-Browserquellen. Die gesamte App ist auf Englisch; Test-Alerts verwenden **balkn**.
 
 Dieses Repository enthält Quellcode und App-Grafiken. Persönliche Stimmaufnahmen, generierte Sprachclips, Voice-Modelle, Zugangsdaten und Nutzerprofile sind nicht enthalten. Für „My voice“ wählst du deine eigene Aufnahme lokal in der App aus. Die `.gitignore` schließt diese privaten Daten und Testausgaben vom normalen Git-Upload aus.
 
 ## Starten
 
-**[Sidecast 0.3.0 für Windows herunterladen](https://github.com/DSuzuki35/Sidecast/releases/download/v0.3.0/Sidecast-0.3.0-Setup.exe)** — signierter Windows-x64-Installer mit automatischen Updates. Eine ältere laufende Version vorher über das Tray beenden; deine lokalen Einstellungen und deine Stimme bleiben auf deinem PC. Updates werden beim Start und alle sechs Stunden geprüft, im Hintergrund geladen und erst beim Beenden über **Quit** installiert. Kein automatischer Neustart im Stream. Status und manuelle Suche: **Connection → App updates**.
+**[Sidecast 0.3.1 für Windows herunterladen](https://github.com/DSuzuki35/Sidecast/releases/download/v0.3.1/Sidecast-0.3.1-Setup.exe)** — signierter Windows-x64-Installer mit automatischen Updates. Eine ältere laufende Version vorher über das Tray beenden; deine lokalen Einstellungen und deine Stimme bleiben auf deinem PC. Updates werden beim Start und alle sechs Stunden geprüft, im Hintergrund geladen und erst beim Beenden über **Quit** installiert. Kein automatischer Neustart im Stream. Status und manuelle Suche: **Connection → App updates**.
 
-`npm run dist` baut den Installer unter `release/Sidecast-0.3.0-Setup.exe`; `npm run dist:signed` verwendet den separaten Ordner `release/0.3.0/`. `npm run dist:portable` erstellt weiterhin eine portable EXE, ohne automatische Updates.
+`npm run dist` baut den Installer unter `release/Sidecast-0.3.1-Setup.exe`; `npm run dist:signed` verwendet den separaten Ordner `release/0.3.1/`. `npm run dist:portable` erstellt weiterhin eine portable EXE, ohne automatische Updates.
 
 Aus dem Quellcode (Node.js 24 LTS):
 
@@ -39,13 +39,13 @@ Sidecast unterstützt aktuelle Streamer.bot-1.0.x-Event-Strukturen sowie ältere
 
 ## Dein Look
 
-**Grid / iRacing**, **Endurance / Le Mans Ultimate**, **Vice / GTA6** sind eigene, von den Spielen inspirierte Designs ohne offizielle Spielelogos. **Minimal** bietet zusätzlich einen kompakten, monochromen Look ohne Glow und dekorativen Hintergrund. Themes werden manuell gewählt, es gibt keine Spiel- oder Telemetrieerkennung.
+**Grid / iRacing**, **Endurance / Le Mans Ultimate**, **Vice / GTA6** und **Frontier / Red Dead Redemption** sind eigene, von den Spielen inspirierte Designs ohne offizielle Spielelogos. **Minimal** bietet zusätzlich einen kompakten, monochromen Look ohne Glow und dekorativen Hintergrund. Themes werden manuell gewählt, es gibt keine Spiel- oder Telemetrieerkennung.
 
 Akzentfarbe, Schriftgröße, Hintergrunddeckkraft, Abstände, Rundungen, Nachrichtenzahl, Ausblendzeit, Zeitstempel, Badges und Plattformfilter sind anpassbar. Über **New profile** den aktuellen Look kopieren und benennen. Das aktive Profil gilt für Desktop und Browserquellen.
 
 Unicode-Emojis unterstützen auch Hauttöne, Flaggen und zusammengesetzte Familien-Emojis. Reine Emoji-Nachrichten werden größer dargestellt. **Message highlights** hebt konfigurierte @Erwähnungen, ausgewählte Namen und Moderatoren hervor. Namen werden ohne Groß-/Kleinschreibung anhand des Anzeigenamens erkannt, plattformübergreifend; das ist keine Identitätsprüfung.
 
-Die vier Themes besitzen eigene Chat-/Alert-Details: Grid mit Timing-Look und Zielflagge, Endurance mit gelbem Pitwall-Design, Vice mit Pink/Cyan und Sonnenuntergang-Linien, Minimal monochrom. Kontinuierliche Superellipse-Ecken werden verwendet, wenn der Browser `corner-shape` unterstützt; ältere OBS-Versionen erhalten normale Rundungen. Radius 0 bleibt eckig.
+Die fünf Themes besitzen eigene Chat-/Alert-Details: Grid mit Timing-Look und Zielflagge, Endurance mit gelbem Pitwall-Design, Vice mit Pink/Cyan und Sonnenuntergang-Linien, Frontier mit rotem Western-Banner, warmer Schrift und „CAMP RADIO“, Minimal monochrom. Kontinuierliche Superellipse-Ecken werden verwendet, wenn der Browser `corner-shape` unterstützt; ältere OBS-Versionen erhalten normale Rundungen. Radius 0 bleibt eckig.
 
 Unter **Studio → Viewer counts** die Zuschaueranzeige aktivieren und **Twitch** / **YouTube** separat wählen. Die Auswahl ist unabhängig von Chat-Plattformfiltern und wird pro Profil gespeichert. Die Titelzeile bleibt mit aktiven Zählern auch ohne Chatnachrichten sichtbar. `—` bedeutet noch keine Daten bzw. Verbindung unterbrochen; eine gemeldete 0 bleibt 0. Zahlen sind der zuletzt von Streamer.bot gemeldete Stand, keine Chatteilnehmerzahl. Mehrere von Streamer.bot überwachte YouTube-Broadcasts werden addiert; beendete Broadcasts werden entfernt. Kein Polling oder Zusatz-Plugin nötig; nach dem Verbinden auf das erste Statistik-Event warten. Quellen: [Twitch ViewerCountUpdate](https://docs.streamer.bot/api/websocket/events/twitch/viewer-count-update), [YouTube StatisticsUpdated](https://docs.streamer.bot/api/websocket/events/youtube/statistics-updated).
 

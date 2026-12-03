@@ -47,6 +47,7 @@ URLs include an access token: do not share them. They survive restarts, but chan
 | Grid | iRacing race control/timing |
 | Endurance | Le Mans Ultimate pit wall |
 | Vice | GTA6-inspired translucent HUD |
+| Frontier | Red Dead Redemption-inspired red banners, warm ivory lettering and camp notices |
 | Minimal | Restrained monochrome styling |
 
 Themes are selected manually; there is no game/telemetry detection. Customize accent, font size, opacity, spacing, corners, badges, timestamps and platform icons. Font size affects the header and viewer counters. Superellipse corners use browser support when available, with ordinary rounded corners as fallback.

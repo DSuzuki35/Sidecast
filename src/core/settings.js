@@ -1,5 +1,5 @@
 import {normalizeAudio} from './audio-settings.js';
-export const THEMES = { grid: '#ff6548', endurance: '#e2ed64', vice: '#d48bff', minimal: '#e2e5e9' };
+export const THEMES = { grid: '#ff6548', endurance: '#e2ed64', vice: '#d48bff', frontier: '#d6493e', minimal: '#e2e5e9' };
 export const ALERT_TYPES = ['follow', 'sub', 'resub', 'gift', 'raid', 'cheer'];
 const bool = (v, fallback) => typeof v === 'boolean' ? v : fallback;
 const number = (v, fallback, min, max) => Number.isFinite(Number(v)) && v !== null && v !== '' ? Math.min(max, Math.max(min, Number(v))) : fallback;

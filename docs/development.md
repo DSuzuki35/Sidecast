@@ -80,3 +80,7 @@ Source uses the MIT license; dependencies and downloaded models retain their own
 Run `node --test test/network.test.js test/server.test.js` and `node scripts/tablet-smoke.mjs` (requires a private IPv4 interface and `npx playwright install webkit`). The smoke test uses temporary profiles, WebKit at tablet/phone sizes, real LAN-address HTTP/WebSocket access, and verifies toggle persistence, QR generation, chat/alerts, disconnects and unchanged transparent localhost rendering. It cannot prove that a separate physical iPad can cross the user's firewall or Wi-Fi client isolation.
 
 QR generation uses [node-qrcode](https://github.com/soldair/node-qrcode) locally. Release checks and privacy auditing apply to tablet URLs/QR screenshots as they do to OBS source tokens: never publish a real user's access link.
+
+## Frontier theme (0.3.1)
+
+The Red Dead Redemption-inspired theme uses existing shared renderers and static CSS/SVG. It bundles no game assets or downloaded fonts. Headings use a local slab/serif font stack; chat retains its readable sans-serif font. Accent, opacity, radius and font sizing remain configurable. The desktop and Chat source keep compact cards; the Alerts source keeps a transparent centered presentation. `node scripts/frontier-smoke.mjs` verifies saved theme selection, independent output styles, custom accent/header scaling, WebKit tablet rendering and transparent fullscreen alerts (requires the Playwright WebKit runtime).
