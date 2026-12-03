@@ -1,6 +1,6 @@
 {
   "name": "sidecast",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Your chat. In the game. Streamer.bot desktop overlays and OBS sources.",
   "author": "Sidecast",
   "license": "MIT",
@@ -11,6 +11,7 @@
     "start": "electron .",
     "test": "node --test test/*.test.js",
     "test:ui": "node scripts/smoke.mjs",
+    "test:hidden-users": "node scripts/hidden-users-smoke.mjs",
     "test:performance": "node scripts/performance.mjs",
     "pack": "electron-builder --win --dir",
     "dist": "electron-builder --win nsis --x64 --publish never",

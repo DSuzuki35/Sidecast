@@ -18,6 +18,16 @@ test('normalization does not preserve secrets or arbitrary keys in public settin
   assert.ok(s.profiles.length); assert.ok(!JSON.stringify(s).includes('secret')); assert.equal(s.sourcePort,3131);
 });
 
+test('hidden users persist globally through serialization and profile changes',()=>{
+ const hiddenUsers=[{platform:'twitch',userId:'account-1',name:'Viewer'}];
+ const settings=normalizeSettings({hiddenUsers,profiles:[{id:'one',hiddenUsers:[{platform:'kick',userId:'other'}]},{id:'two'}],activeProfile:'one'});
+ const restored=normalizeSettings({...JSON.parse(JSON.stringify(settings)),activeProfile:'two'});
+ assert.deepEqual(restored.hiddenUsers,hiddenUsers);
+ assert.equal(restored.activeProfile,'two');
+ assert.equal(restored.profiles[0].hiddenUsers,undefined);
+ assert.deepEqual(normalizeSettings().hiddenUsers,[]);
+});
+
 test('Frontier and its custom colors survive independent output profiles and persistence normalization',()=>{
  const input={profiles:[{theme:'frontier',appearance:{linked:false,desktop:{theme:'vice'},browser:{theme:'frontier',accent:'#e4ae67',fontSize:24}}}]};
  const saved=normalizeSettings(input),restored=normalizeSettings(JSON.parse(JSON.stringify(saved)));

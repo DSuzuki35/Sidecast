@@ -20,6 +20,7 @@ Quit any older Sidecast instance from the tray before installing. Your local set
 - Resizable, borderless, always-on-top overlay with click-through mode.
 - Grid (iRacing), Endurance (LMU), Vice (GTA6-inspired), Frontier (Red Dead Redemption-inspired), and Minimal themes.
 - Separate desktop/browser appearance with synchronized contents.
+- Hide users directly in the unlocked overlay, with a persistent shared list under Connection → Hidden chat users.
 - Twitch, YouTube, and Kick chat/events through Streamer.bot.
 - Native Twitch, BetterTTV, FrankerFaceZ, and 7TV emotes, including animation and zero-width layering.
 - Twitch/YouTube viewer counts, top-aligned headers, emoji and highlights.
@@ -47,7 +48,7 @@ Start Streamer.bot's WebSocket server, then connect from Sidecast's **Connection
 npm run dist
 ```
 
-The output is `release/Sidecast-0.3.1-Setup.exe`. Signed builds use `release/0.3.1/` to avoid overwriting a running folder build. `npm run dist:portable` builds a portable EXE without automatic updates. Developer builds are unsigned unless you configure your own signing certificate. Prebuilt downloads are distributed through GitHub Releases, separately from the source tree.
+The output is `release/Sidecast-0.3.2-Setup.exe`. Signed builds use `release/0.3.2/` to avoid overwriting a running folder build. `npm run dist:portable` builds a portable EXE without automatic updates. Developer builds are unsigned unless you configure your own signing certificate. Prebuilt downloads are distributed through GitHub Releases, separately from the source tree.
 
 ## Your voice stays local
 

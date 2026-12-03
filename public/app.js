@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s
 const api=window.sidecast;let state=await api.getState(),toastTimer,revision=0,saveChain=Promise.resolve();
 const view=createOverlay($('#preview-content'));
 let appearanceTarget='desktop';
-let lastActivity='',lastOverlayButton,lastTabletLinks='';
+let lastActivity='',lastOverlayButton,lastTabletLinks='',lastHiddenUsers='';const unhidingUsers=new Set();
 const text=(selector,value)=>{const node=$(selector);if(node.textContent!==value)node.textContent=value;};
 const profile=()=>state.settings.profiles.find(p=>p.id===state.settings.activeProfile)||state.settings.profiles[0];
 const appearance=()=>profile().appearance.linked?profile():profile().appearance[appearanceTarget];
@@ -19,7 +19,19 @@ function renderUpdates(){
  text('#update-status',u.message+(u.phase==='downloading'?` ${u.percent}%`:''));
  $('#check-updates').disabled=['disabled','checking','downloading','ready'].includes(u.phase);
 }
+function renderHiddenUsers(){
+ const users=state.settings.hiddenUsers||[],key=JSON.stringify([users,[...unhidingUsers]]);if(key===lastHiddenUsers)return;lastHiddenUsers=key;
+ $('#hidden-users-empty').hidden=users.length>0;
+ $('#hidden-users-list').replaceChildren(...users.map(user=>{
+  const identity=JSON.stringify([user.platform,user.userId||user.name]),row=el('li','hidden-user-row');row.dataset.userKey=identity;
+  const info=el('div','hidden-user-info');info.append(el('strong','',user.name||user.userId),el('span','',({twitch:'Twitch',youtube:'YouTube',kick:'Kick'})[user.platform]||user.platform));
+  const button=el('button','button subtle unhide-chat-user',unhidingUsers.has(identity)?'Unhiding…':'Unhide');button.type='button';button.disabled=unhidingUsers.has(identity);button.setAttribute('aria-label',`Unhide messages from ${user.name||user.userId} on ${user.platform}`);
+  button.onclick=async()=>{if(unhidingUsers.has(identity))return;unhidingUsers.add(identity);renderHiddenUsers();try{await saveChain.catch(()=>{});const incoming=await api.unhideChatUser(user);renderLive(incoming);toast(`Messages from ${user.name||user.userId} are visible again.`);}catch(error){toast(error?.message||'Could not unhide this user. Please try again.');}finally{unhidingUsers.delete(identity);renderHiddenUsers();}};
+  row.append(info,button);return row;
+ }));
+}
 function renderLive(incoming){
+ if(incoming?.settings&&Array.isArray(incoming.settings.hiddenUsers))state.settings.hiddenUsers=structuredClone(incoming.settings.hiddenUsers);renderHiddenUsers();
  if(incoming?.tabletLinks)state.tabletLinks=incoming.tabletLinks;renderTablet();
  if(incoming?.updates)state.updates=incoming.updates;renderUpdates();
  if(incoming?.audioStatus)state.audioStatus=incoming.audioStatus;audioControls.renderStatus(state.audioStatus);

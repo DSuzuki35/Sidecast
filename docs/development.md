@@ -48,6 +48,8 @@ Remove-Item Env:SIDECAST_EXECUTABLE
 
 ## Packaging and signing
 
+`npm run test:hidden-users` checks the actual unlocked overlay X, locked IPC rejection, browser filtering, account/platform matching, stale settings saves, persisted settings, restart and Unhide using isolated data and a mock Streamer.bot connection. Set `SIDECAST_EXECUTABLE` to validate a packaged build.
+
 ```powershell
 npm run pack         # Folder build
 npm run dist         # Windows x64 NSIS installer; no automatic publishing

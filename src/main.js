@@ -3,6 +3,7 @@ import { join,dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Hub } from './core/hub.js';
 import { normalizeSettings,activeProfile } from './core/settings.js';
+import {chatUser,hiddenUserKey,normalizeHiddenUsers} from './core/hidden-users.js';
 import { createSourceServer } from './server.js';
 import { loadSettings,saveSettings } from './persistence.js';
 import { createConnectionManager } from './connection.js';
@@ -112,10 +113,35 @@ async function start(){
   handle('state',(_payload,event)=>event.sender===control.webContents?controlState():{snapshot:hub.snapshot()},false);
   handle('save',async input=>{
     const previous=config.settings;const next=normalizeSettings(input);
+    // Hide/unhide has dedicated IPC: stale appearance forms cannot undo a mute.
+    next.hiddenUsers=structuredClone(previous.hiddenUsers);
     // Bounds belong to the actual window; stale controls must not move it.
     Object.assign(next.overlay,overlay.getBounds(),{visible:previous.overlay.visible,locked:previous.overlay.locked});config.settings=next;
     if(next.sourcePort!==previous.sourcePort||next.lanEnabled!==previous.lanEnabled)await startServer();
     if(next.hotkey!==previous.hotkey)registerShortcut();if(next.overlay.alwaysOnTop!==previous.overlay.alwaysOnTop)applyOverlay();hub.updateSettings(next);await persist();await syncAudioWindow();return controlState();
+  });
+  handle('chat-hide',async(messageId,event)=>{
+    if(event.sender!==overlay.webContents||config.settings.overlay.locked)throw Error('Unlock the desktop overlay to hide a chat user.');
+    if(typeof messageId!=='string')throw Error('Choose a visible chat message.');
+    const message=hub.messages.find(m=>m.id===messageId);
+    const user=message&&chatUser(message);
+    if(!user)throw Error('This message no longer has an identifiable chat user.');
+    const hidden=config.settings.hiddenUsers;
+    if(!hidden.some(entry=>hiddenUserKey(entry)===hiddenUserKey(user))){
+      if(hidden.length>=500)throw Error('The hidden-users list is full. Unhide someone in settings first.');
+      config.settings.hiddenUsers=normalizeHiddenUsers([...hidden,user]);
+      hub.updateSettings(config.settings);
+      try{await persist();}catch(error){reportSave(error);throw error;}
+    }
+    return {snapshot:hub.snapshot()};
+  },false);
+  handle('chat-unhide',async input=>{
+    const user=normalizeHiddenUsers([input])[0];
+    if(!user)throw Error('Choose a user from the hidden-users list.');
+    config.settings.hiddenUsers=config.settings.hiddenUsers.filter(entry=>hiddenUserKey(entry)!==hiddenUserKey(user));
+    hub.updateSettings(config.settings);
+    try{await persist();}catch(error){reportSave(error);throw error;}
+    return controlState();
   });
   handle('connection',async ({action,password}={})=>{
     if(action==='disconnect'){await connectionManager.disconnect();hub.setStatus({state:'offline',label:'Disconnected'});}

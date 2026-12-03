@@ -1,5 +1,6 @@
 import { EventEmitter } from 'node:events';
 import { normalizeSettings, activeProfile } from './settings.js';
+import { isUserHidden } from './hidden-users.js';
 const synthesisKey=a=>JSON.stringify([a.enabled,a.engine,a.voice,a.language,a.device,a.engine==='chatterbox'?a.expressiveness:null,Object.entries(a.types).map(([type,t])=>[type,t.speak,t.template])]);
 export class Hub extends EventEmitter {
   constructor({settings=normalizeSettings(),now=Date.now,prepareAlert=null}={}) {
@@ -20,6 +21,7 @@ export class Hub extends EventEmitter {
   updateSettings(settings) {
     const previous=activeProfile(this.settings),previousAudio=JSON.stringify([previous.audio,previous.alertDurations]);
     this.settings=normalizeSettings(settings);
+    this.messages=this.messages.filter(message=>!isUserHidden(message,this.settings.hiddenUsers));
     const current=activeProfile(this.settings);
     if(previousAudio!==JSON.stringify([current.audio,current.alertDurations])){
       if(synthesisKey(previous.audio)!==synthesisKey(current.audio)){if(this.preparing)this.pauseQueueExpiry(this.now());this.preparing?.controller.abort();this.preparing=null;}
@@ -62,7 +64,7 @@ export class Hub extends EventEmitter {
     if(!event.id || this.seen.has(dedupeKey)) return;
     this.seen.add(dedupeKey); if(this.seen.size>2000) this.seen.delete(this.seen.values().next().value);
     this.received++;
-    if(event.kind==='message') this.messages=[...this.messages,event].slice(-200);
+    if(event.kind==='message'&&!isUserHidden(event,this.settings.hiddenUsers)) this.messages=[...this.messages,event].slice(-200);
     if(event.kind==='alert') {
       this.activity=[event,...this.activity].slice(0,20);
       const p=activeProfile(this.settings);
@@ -95,7 +97,7 @@ export class Hub extends EventEmitter {
       // Add once when the queued alert actually starts; its chat lifetime is independent of the animation.
       const detail=event.detail||'',message=event.message||'',text=detail+(message?'\n'+message:'');
       const fragments=[{text:detail},...(message?[{text:'\n'},...(event.messageFragments||[{text:message}])]:[])];
-      this.messages=[...this.messages,{kind:'alert-message',id:`alert:${event.alertType}:${event.id}`,sourceMessageId:event.id,alertType:event.alertType,platform:event.platform,userId:event.userId||'',name:event.name||'Anonymous',detail,message,text,fragments,time:now,test:!!event.test,badges:[]}].slice(-200);
+      if(!isUserHidden(event,this.settings.hiddenUsers))this.messages=[...this.messages,{kind:'alert-message',id:`alert:${event.alertType}:${event.id}`,sourceMessageId:event.id,alertType:event.alertType,platform:event.platform,userId:event.userId||'',name:event.name||'Anonymous',detail,message,text,fragments,time:now,test:!!event.test,badges:[]}].slice(-200);
       if(needsAudio&&this.queue.length)queueMicrotask(()=>{if(!this.closed)this.tick();});
     }
     clearTimeout(this.timer);this.timer=null;

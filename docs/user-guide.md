@@ -60,6 +60,14 @@ Disable **Studio → Output appearance → Link both outputs**, then use **Edit 
 
 ## Chat, emotes and event history
 
+### Hide chat users
+
+Unlock the desktop overlay (resize/edit mode), then click **×** beside a message to hide that person's chat. Existing history disappears immediately from the desktop, OBS browser sources, preview and tablet/phone views; future messages are filtered too. The list applies to every profile and survives restarts.
+
+Manage the list under **Connection → Hidden chat users**. **Unhide** allows future messages again; removed history is not restored. Accounts are matched by platform and account ID when supplied by Streamer.bot, otherwise by name. This only filters Sidecast's chat: it does not ban anyone on Twitch, YouTube or Kick. Standalone alert popups and audio still play.
+
+### Emotes and events
+
 Native Twitch emotes and BetterTTV, FrankerFaceZ and 7TV global/channel emotes load automatically. Channel emotes must be enabled for the broadcaster. Native metadata takes precedence; failed images fall back to text. See [Emote implementation](emotes.md).
 
 In-memory history retains 200 entries, with a configurable visible limit of 1–100. **Fade after → Never** leaves entries until displaced or cleared. Played alerts become regular themed entries with sender, event details and attached message, remaining after the animation ends.

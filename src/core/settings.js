@@ -1,4 +1,5 @@
 import {normalizeAudio} from './audio-settings.js';
+import {normalizeHiddenUsers} from './hidden-users.js';
 export const THEMES = { grid: '#ff6548', endurance: '#e2ed64', vice: '#d48bff', frontier: '#d6493e', minimal: '#e2e5e9' };
 export const ALERT_TYPES = ['follow', 'sub', 'resub', 'gift', 'raid', 'cheer'];
 const bool = (v, fallback) => typeof v === 'boolean' ? v : fallback;
@@ -34,6 +35,7 @@ export function normalizeSettings(input = {}) {
   const used = new Set(); profiles.forEach((p,i)=>{ if(used.has(p.id)) p.id=`profile-${i}-${p.id}`; used.add(p.id); });
   return {
     version: 1, profiles, activeProfile: profiles.some(p=>p.id===s.activeProfile) ? s.activeProfile : profiles[0].id,
+    hiddenUsers: normalizeHiddenUsers(s.hiddenUsers),
     connection: {
       host: typeof s.connection?.host === 'string' && /^[a-zA-Z0-9.-]{1,253}$/.test(s.connection.host) ? s.connection.host : '127.0.0.1',
       port: port(s.connection?.port,8080), autoConnect: bool(s.connection?.autoConnect,false)

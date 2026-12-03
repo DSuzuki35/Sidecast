@@ -40,7 +40,7 @@ function appendEmotes(body,fragments){
  }
  flush();
 }
-function messageNode(m,p){
+function messageNode(m,p,onHideUser){
  const card=el('article','chat-message');card.dataset.id=m.id;card.dataset.emoteRevision=m.emoteRevision||0;
  const isAlert=m.kind==='alert-message';if(isAlert){card.classList.add('chat-alert-message');card.dataset.alertType=m.alertType;}
  const highlight=isAlert?'':messageHighlight(m,p.highlights);if(highlight)card.dataset.highlight=highlight;
@@ -53,9 +53,20 @@ function messageNode(m,p){
  if(p.timestamps)meta.append(el('time','message-time',new Date(m.time).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})));
  const body=el('div','message-body');const fragments=m.fragments?.length?m.fragments:[{text:m.text}];appendEmotes(body,fragments);
  const parts=emojiParts(m.text);const emojiCount=parts.filter(p=>p.emoji).length;if(emojiCount>0&&emojiCount<=6&&parts.every(p=>p.emoji||!p.text.trim())&&!fragments.some(f=>f.image))body.classList.add('emoji-only');
- card.append(meta,body);return card;
+ card.append(meta,body);
+ const nameText=String(m.name||'').trim();
+ if(onHideUser&&(String(m.userId||'').trim()||(nameText&&nameText.toLowerCase()!=='anonymous'))){
+  const button=el('button','hide-chat-user','×');button.type='button';button.title=`Hide messages from ${nameText||'this user'}`;button.setAttribute('aria-label',button.title);
+  const error=el('p','hide-chat-user-error');error.setAttribute('role','alert');error.hidden=true;
+  button.addEventListener('pointerdown',event=>event.stopPropagation());
+  button.addEventListener('click',async event=>{event.preventDefault();event.stopPropagation();if(button.disabled)return;button.disabled=true;error.hidden=true;
+   try{await onHideUser(m.id);}catch(reason){error.textContent=reason?.message||'Could not hide this user. Please try again.';error.hidden=false;}finally{button.disabled=false;}
+  });
+  card.classList.add('can-hide-user');meta.append(button);card.append(error);
+ }
+ return card;
 }
-export function createOverlay(container,{mode='combined',target='desktop'}={}) {
+export function createOverlay(container,{mode='combined',target='desktop',onHideUser}={}) {
  const alertSlot=el('div','alert-slot compact-alert-slot'),centerSlot=el('div','alert-slot centered-alert-slot');alertSlot.hidden=centerSlot.hidden=true;const chat=el('section','chat-box');const head=el('div','chat-heading');head.innerHTML='<span><i></i> LIVE CHAT</span><span class="chat-heading-mark">SIDECAST / LIVE</span>';const mark=head.lastElementChild,counts=el('span','viewer-counts');head.append(counts);const stack=el('div','chat-stack');chat.append(head,stack);container.append(alertSlot,chat,centerSlot);
  let latest=null,lastMessages='',lastStyle='',lastAlert='',lastTheme='',lastViewers='',currentMode=mode,clockOffset=0,timer;const nodes=new Map();
  function paint(){
@@ -74,13 +85,14 @@ export function createOverlay(container,{mode='combined',target='desktop'}={}) {
   const headings={grid:['RACE CONTROL','GRID / COMMS'],endurance:['PIT WALL','ENDURANCE / RADIO'],vice:['VICE FEED','AFTER HOURS'],frontier:['SALOON CHAT','THE FRONTIER'],minimal:['LIVE CHAT','SIDECAST / LIVE']};const heading=headings[p.theme]||headings.grid;
   const title=p.chatTitle?.trim()||heading[0];
   if(head.dataset.theme!==p.theme||head.dataset.title!==title){head.dataset.theme=p.theme;head.dataset.title=title;head.firstElementChild.replaceChildren(el('i'),el('span','chat-title-text',title));mark.textContent=heading[1];}
-  const styleKey=JSON.stringify([p.badges,p.timestamps,p.platformIcons,p.highlights]);
+  const canHideUser=target==='desktop'&&latest.overlay?.locked===false&&typeof onHideUser==='function';
+  const styleKey=JSON.stringify([p.badges,p.timestamps,p.platformIcons,p.highlights,canHideUser]);
   const messageKey=JSON.stringify([messages.map(m=>[m.id,m.emoteRevision||0]),styleKey]);
   if(messageKey!==lastMessages){
    lastMessages=messageKey;
    if(styleKey!==lastStyle){lastStyle=styleKey;nodes.clear();stack.replaceChildren();}
    const ids=new Set(messages.map(m=>m.id));for(const [id,node] of nodes)if(!ids.has(id)){node.remove();nodes.delete(id);}
-   messages.forEach((m,index)=>{let node=nodes.get(m.id);if(!node||node.dataset.emoteRevision!==String(m.emoteRevision||0)){const next=messageNode(m,p);node?.replaceWith(next);node=next;nodes.set(m.id,node);}if(stack.children[index]!==node)stack.insertBefore(node,stack.children[index]||null);});
+   messages.forEach((m,index)=>{let node=nodes.get(m.id);if(!node||node.dataset.emoteRevision!==String(m.emoteRevision||0)){const next=messageNode(m,p,canHideUser?onHideUser:null);node?.replaceWith(next);node=next;nodes.set(m.id,node);}if(stack.children[index]!==node)stack.insertBefore(node,stack.children[index]||null);});
    stack.scrollTop=stack.scrollHeight;
   }
   const a=latest.alert,visible=!!placement&&a&&a.endsAt>now;
